@@ -1,0 +1,48 @@
+ekf_filter_node:
+  ros__parameters:
+    frequency: 50.0
+    sensor_timeout: 0.2
+    two_d_mode: true
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    # Matches VRX robot_state_publisher + pose_tf_broadcaster root link frame
+    base_link_frame: wamv/wamv/base_link
+    world_frame: odom
+
+    # Local XY position converted from GPS by navsat_transform_node
+    odom0: /odometry/gps
+    odom0_config: [true,  true,  false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: false
+    odom0_relative: false
+    odom0_queue_size: 10
+
+    # IMU: fuse Yaw, yaw rate (Vyaw), and linear acceleration (Ax, Ay)
+    imu0: /wamv/sensors/imu/imu/data
+    imu0_config: [false, false, false,
+                  false, false, true,
+                  false, false, false,
+                  false, false, true,
+                  true,  true,  false]
+    imu0_differential: false
+    imu0_relative: false
+    imu0_queue_size: 20
+    imu0_remove_gravitational_acceleration: true
+
+navsat_transform_node:
+  ros__parameters:
+    frequency: 20.0
+    delay: 1.0
+    magnetic_declination_radians: 0.0
+    # VRX IMU orientation reference frame is ENU
+    yaw_offset: 0.0
+    zero_altitude: true
+    broadcast_cartesian_transform: false
+    publish_filtered_gps: false
+    use_odometry_yaw: false
+    wait_for_datum: false

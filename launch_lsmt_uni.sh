@@ -38,6 +38,7 @@ fi
     $GPU_FLAG \
     --pwd /ros2_ws \
     --env GZ_VERSION=garden \
+    --env RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
     --bind "$SCRIPT_DIR/src:/ros2_ws/src" \
     --bind "$SCRIPT_DIR/build:/ros2_ws/build" \
     --bind "$SCRIPT_DIR/install:/ros2_ws/install" \

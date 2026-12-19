@@ -2,6 +2,7 @@ services:
   ros-dev:
     build: .
     network_mode: "host"
+    shm_size: '2gb'
     environment:
       - DISPLAY=${DISPLAY}
     devices:

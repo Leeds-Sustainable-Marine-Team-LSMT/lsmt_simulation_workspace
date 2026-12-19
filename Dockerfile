@@ -13,8 +13,9 @@ RUN apt-get update && apt-get install -y \
 RUN wget https://packages.osrfoundation.org/gazebo.gpg -O /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg && \
     echo "deb [arch=amd64 signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable jammy main" > /etc/apt/sources.list.d/gazebo-stable.list
 
-# Force ROS 2 to link with Gazebo Garden
+# Force ROS 2 to link with Gazebo Garden and use CycloneDDS for reliable Nav2/VRX comms
 ENV GZ_VERSION=garden
+ENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 
 # Update lists with the new OSRF server and install Garden, bridges, and VRX dependencies
 RUN apt-get update && apt-get install -y \
@@ -27,6 +28,11 @@ RUN apt-get update && apt-get install -y \
     ros-humble-vision-msgs \
     ros-humble-gps-msgs \
     ros-humble-actuator-msgs \
+    ros-humble-robot-localization \
+    ros-humble-navigation2 \
+    ros-humble-nav2-bringup \
+    ros-humble-nav2-mppi-controller \
+    ros-humble-rmw-cyclonedds-cpp \
     python3-sdformat13 \
     && rm -rf /var/lib/apt/lists/*
 

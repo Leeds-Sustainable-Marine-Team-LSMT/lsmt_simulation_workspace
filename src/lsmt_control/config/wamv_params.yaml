@@ -1,0 +1,22 @@
+veltarget_toforce:
+  ros__parameters:
+    left_thruster_y: 1.027
+    right_thruster_y: -1.027
+    min_thrust: -500.0
+    max_thrust: 500.0
+    surge_kp: 1100.0
+    surge_ki: 420.0
+    surge_kd: 212.0
+    surge_i_limit: 5.0
+    yaw_kp: 10000.0
+    yaw_ki: 300.0
+    yaw_kd: 100.0
+    yaw_i_limit: 5.0
+    cmd_timeout: 0.5
+    control_rate_hz: 50.0
+    cmd_vel_topic: /cmd_vel
+    odom_topic: /odom
+    left_thrust_topic: /wamv/thrusters/left/thrust
+    right_thrust_topic: /wamv/thrusters/right/thrust
+    left_pos_topic: /wamv/thrusters/left/pos
+    right_pos_topic: /wamv/thrusters/right/pos
